@@ -1,15 +1,5 @@
 package fshmn.kerkesat.client.gui;
 
-import fshmn.kerkesat.client.rrjeti.DegjuesiLidhjes;
-import fshmn.kerkesat.client.rrjeti.LidhjaServerit;
-import fshmn.kerkesat.common.modeli.KerkesaPermbledhje;
-import fshmn.kerkesat.common.modeli.Njoftimi;
-import fshmn.kerkesat.common.modeli.PerdoruesiInfo;
-import fshmn.kerkesat.common.modeli.Roli;
-import fshmn.kerkesat.common.modeli.Statusi;
-import fshmn.kerkesat.common.protokolli.PushEvent;
-import fshmn.kerkesat.common.protokolli.Veprimi;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -40,7 +30,19 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableRowSorter;
 
+import fshmn.kerkesat.client.rrjeti.DegjuesiLidhjes;
+import fshmn.kerkesat.client.rrjeti.LidhjaServerit;
+import fshmn.kerkesat.common.modeli.KerkesaPermbledhje;
+import fshmn.kerkesat.common.modeli.Njoftimi;
+import fshmn.kerkesat.common.modeli.PerdoruesiInfo;
+import fshmn.kerkesat.common.modeli.Roli;
+import fshmn.kerkesat.common.modeli.Statusi;
+import fshmn.kerkesat.common.protokolli.PushEvent;
+import fshmn.kerkesat.common.protokolli.Veprimi;
+
 /** Dritarja pas kyçjes: lista e kërkesave majtas, kërkesa e zgjedhur djathtas. */
+//DritarjaKryesore është dritarja që hapet pasi përdoruesi kyçet me sukses. Ajo paraqet listën e kërkesave në anën e majtë dhe detajet
+//  e kërkesës së zgjedhur në anën e djathtë. Funksionet që shfaqen varen nga roli i përdoruesit.
 class DritarjaKryesore extends JFrame implements DegjuesiLidhjes {
     private static final long serialVersionUID = 1L;
 
@@ -270,8 +272,10 @@ class DritarjaKryesore extends JFrame implements DegjuesiLidhjes {
 
     // ------------------------------------------------------------------ të dhënat nga serveri
 
+    //Marrja e të dhënave nga serveri, Kjo metodë kërkon nga serveri listën e kërkesave dhe njoftimet.
     private void rifresko() {
         long iZgjedhur = detajet.idAktual();
+        //Asinkron.prit() përdoret për t'i përpunuar rezultatet në mënyrë asinkrone, pa bllokuar ndërfaqen grafike.
         Asinkron.prit(lidhja.dergo(Veprimi.LISTO_KERKESAT, null), rezultati -> {
             modeli.vendos(((List<?>) rezultati).stream().map(KerkesaPermbledhje.class::cast).toList());
             if (iZgjedhur != 0) {
@@ -286,6 +290,7 @@ class DritarjaKryesore extends JFrame implements DegjuesiLidhjes {
     }
 
     /** Thirret nga thread-i i rrjetit. */
+    //perditsimi ne kohh reale
     @Override
     public void ngjarje(PushEvent ngjarja) {
         SwingUtilities.invokeLater(() -> {

@@ -1,7 +1,5 @@
 package fshmn.kerkesat.client.gui;
 
-import fshmn.kerkesat.client.rrjeti.LidhjaServerit;
-
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -19,6 +17,8 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingWorker;
+
+import fshmn.kerkesat.client.rrjeti.LidhjaServerit;
 
 /** Kyçja: username, fjalëkalimi dhe adresa e serverit. */
 class DritarjaHyrjes extends JFrame {
@@ -103,6 +103,7 @@ class DritarjaHyrjes extends JFrame {
         mesazhi.setText("Po lidhet…");
 
         // Lidhja bllokohet derisa të përgjigjet serveri, prandaj bëhet jashtë thread-it të GUI-së.
+        //SwingWorker përdoret për të kryer operacione që zgjasin në një thread tjetër, pa bllokuar ndërfaqen grafike.
         new SwingWorker<LidhjaServerit, Void>() {
             @Override
             protected LidhjaServerit doInBackground() throws Exception {

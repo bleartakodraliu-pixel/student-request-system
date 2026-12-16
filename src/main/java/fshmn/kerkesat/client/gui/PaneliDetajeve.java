@@ -1,17 +1,5 @@
 package fshmn.kerkesat.client.gui;
 
-import fshmn.kerkesat.client.rrjeti.LidhjaServerit;
-import fshmn.kerkesat.common.modeli.DokumentMePermbajtje;
-import fshmn.kerkesat.common.modeli.KerkesaDetaje;
-import fshmn.kerkesat.common.modeli.KerkesaPermbledhje;
-import fshmn.kerkesat.common.modeli.PerdoruesiInfo;
-import fshmn.kerkesat.common.modeli.Roli;
-import fshmn.kerkesat.common.modeli.Statusi;
-import fshmn.kerkesat.common.protokolli.Ngarkesat.MesazhIRi;
-import fshmn.kerkesat.common.protokolli.Ngarkesat.NdryshimStatusi;
-import fshmn.kerkesat.common.protokolli.Ngarkesat.Plotesimi;
-import fshmn.kerkesat.common.protokolli.Veprimi;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
@@ -35,6 +23,18 @@ import javax.swing.event.HyperlinkEvent;
 import javax.swing.text.html.HTMLDocument;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
+
+import fshmn.kerkesat.client.rrjeti.LidhjaServerit;
+import fshmn.kerkesat.common.modeli.DokumentMePermbajtje;
+import fshmn.kerkesat.common.modeli.KerkesaDetaje;
+import fshmn.kerkesat.common.modeli.KerkesaPermbledhje;
+import fshmn.kerkesat.common.modeli.PerdoruesiInfo;
+import fshmn.kerkesat.common.modeli.Roli;
+import fshmn.kerkesat.common.modeli.Statusi;
+import fshmn.kerkesat.common.protokolli.Ngarkesat.MesazhIRi;
+import fshmn.kerkesat.common.protokolli.Ngarkesat.NdryshimStatusi;
+import fshmn.kerkesat.common.protokolli.Ngarkesat.Plotesimi;
+import fshmn.kerkesat.common.protokolli.Veprimi;
 
 /** Kërkesa e zgjedhur: detajet, veprimet që i lejon roli, dhe mesazhet. */
 class PaneliDetajeve extends JPanel {
@@ -144,8 +144,8 @@ class PaneliDetajeve extends JPanel {
         dergoMesazhin.setEnabled(po);
     }
 
-    // ------------------------------------------------------------------ veprimet sipas rolit dhe statusit
-
+    
+// ketu  duke u bazuar te roli    edhe statusi i kerkeses shfaqen butonat
     private void shtoVeprimet(KerkesaPermbledhje k) {
         if (une.roli() == Roli.STUDENT && k.statusi() == Statusi.KERKON_PLOTESIM) {
             shtoButonin("Plotëso kërkesën…", Stili.KRYESORE, () -> new DialogTeksti(dritarja(), "Plotëso kërkesën #"

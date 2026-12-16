@@ -1,11 +1,5 @@
 package fshmn.kerkesat.client.gui;
 
-import fshmn.kerkesat.client.rrjeti.LidhjaServerit;
-import fshmn.kerkesat.common.modeli.FushaFormularit;
-import fshmn.kerkesat.common.modeli.LlojiKerkeses;
-import fshmn.kerkesat.common.protokolli.Ngarkesat.KerkeseERe;
-import fshmn.kerkesat.common.protokolli.Veprimi;
-
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -30,13 +24,21 @@ import javax.swing.JTextField;
 import javax.swing.SpinnerDateModel;
 import javax.swing.SpinnerNumberModel;
 
+import fshmn.kerkesat.client.rrjeti.LidhjaServerit;
+import fshmn.kerkesat.common.modeli.FushaFormularit;
+import fshmn.kerkesat.common.modeli.LlojiKerkeses;
+import fshmn.kerkesat.common.protokolli.Ngarkesat.KerkeseERe;
+import fshmn.kerkesat.common.protokolli.Veprimi;
+
 /** Formulari i kërkesës së re. Fushat ndryshojnë sipas llojit të zgjedhur. */
+//DialogKerkeseERe është dritarja që i mundëson studentit të paraqesë një kërkesë të re në sistem. Formulari ndryshon automatikisht varësisht nga lloji i kërkesës që zgjedh studenti.
+//  Gjithashtu, mundëson plotësimin e fushave, shkrimin e përshkrimit dhe bashkëngjitjen e dokumenteve.
 class DialogKerkeseERe extends DialogDergimi {
     private static final long serialVersionUID = 1L;
 
     private final transient LidhjaServerit lidhja;
     /** I njëjti për çdo provë të këtij formulari: serveri e njeh ridërgimin pas një shkëputjeje. */
-    private final UUID kodi = UUID.randomUUID();
+    private final UUID kodi = UUID.randomUUID();//Krijon një identifikues unik për kërkesën.
 
     private final JComboBox<LlojiKerkeses> lloji = new JComboBox<>(LlojiKerkeses.values());
     private final JPanel formulari = new JPanel(new GridBagLayout());

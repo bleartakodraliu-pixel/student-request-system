@@ -1,8 +1,8 @@
 package fshmn.kerkesat.server.logjika;
 
-import static fshmn.kerkesat.common.modeli.Roli.ADMINISTRATE;
-import static fshmn.kerkesat.common.modeli.Roli.PERGJEGJES;
-import static fshmn.kerkesat.common.modeli.Roli.STUDENT;
+import static fshmn.kerkesat.common.modeli.Roli.*;
+
+import java.util.Set;
 
 import fshmn.kerkesat.common.modeli.KerkesaPermbledhje;
 import fshmn.kerkesat.common.modeli.PerdoruesiInfo;
@@ -10,11 +10,12 @@ import fshmn.kerkesat.common.modeli.Roli;
 import fshmn.kerkesat.common.protokolli.KodiPergjigjes;
 import fshmn.kerkesat.common.protokolli.Veprimi;
 
-import java.util.Set;
-
 /**
  * Kush çka guxon të bëjë. Kontrolli bëhet gjithmonë në server; fshehja e butonave në klient është vetëm
  * lehtësi për përdoruesin, jo mbrojtje.
+ * Autorizimi është klasa që kontrollon se cilat veprime lejohen për secilin rol të përdoruesit dhe nëse përdoruesi ka të drejtë të shohë një kërkesë konkrete.
+
+Në projekt kemi tri role: STUDENT, ADMINISTRATE dhe PERGJEGJES.
  */
 public final class Autorizimi {
 

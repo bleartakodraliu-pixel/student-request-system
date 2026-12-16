@@ -1,5 +1,10 @@
 package fshmn.kerkesat.server.logjika;
 
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+
 import fshmn.kerkesat.common.modeli.PerdoruesiInfo;
 import fshmn.kerkesat.common.protokolli.KodiPergjigjes;
 import fshmn.kerkesat.common.protokolli.Ngarkesat.Kredencialet;
@@ -7,12 +12,9 @@ import fshmn.kerkesat.server.db.Databaza;
 import fshmn.kerkesat.server.db.PerdoruesiDao;
 import fshmn.kerkesat.server.db.PerdoruesiDao.PerdoruesiMeHash;
 
-import java.time.Duration;
-import java.time.Instant;
-import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-
 /** Autentikimi i përdoruesve dhe bllokimi i përkohshëm pas shumë tentimeve të gabuara. */
+//Klasa AuthService merret me autentikimin e përdoruesve, pra kontrollon nëse username-i dhe fjalëkalimi janë të sakta. 
+// Gjithashtu, për arsye sigurie, nëse përdoruesi bën 5 tentativa të gabuara, llogaria bllokohet për një minutë.
 public class AuthService {
 
     private static final int MAX_TENTIME = 5;

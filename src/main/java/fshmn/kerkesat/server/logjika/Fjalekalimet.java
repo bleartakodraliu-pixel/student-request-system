@@ -12,6 +12,9 @@ import javax.crypto.spec.PBEKeySpec;
  * Ruajtja e fjalëkalimeve me PBKDF2: në databazë ruhet vetëm hash-i me salt të rastësishëm, kurrë vetë fjalëkalimi.
  * Formati: iteracionet:salt:hash
  */
+
+//Klasa Fjalekalimet merret me sigurinë e fjalëkalimeve. Ajo përdor algoritmin PBKDF2 për t'i kthyer fjalëkalimet në hash.
+//  Në databazë ruhet vetëm hash-i dhe jo fjalëkalimi origjinal, në mënyrë që fjalëkalimet të mbrohen.
 public final class Fjalekalimet {
 
     private static final int ITERACIONET = 120_000;

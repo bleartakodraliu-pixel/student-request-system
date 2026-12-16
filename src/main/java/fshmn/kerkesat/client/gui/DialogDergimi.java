@@ -22,6 +22,10 @@ import javax.swing.KeyStroke;
 /**
  * Bazë për dialogët që dërgojnë diçka në server. Dialogu mbyllet vetëm kur serveri e konfirmon;
  * në rast gabimi mbetet hapur, që përdoruesi të mos e humbë atë që ka shkruar.
+ * //Për shembull, klasa DialogKerkeseERe që e kemi analizuar më herët e trashëgon këtë klasë.
+
+Qëllimi kryesor është që dialogu të mos mbyllet derisa serveri ta konfirmojë me sukses dërgimin.
+ Nëse ndodh ndonjë gabim, dialogu mbetet i hapur dhe përdoruesi nuk i humb të dhënat që ka shkruar.
  */
 abstract class DialogDergimi extends JDialog {
     private static final long serialVersionUID = 1L;

@@ -1,13 +1,16 @@
 package fshmn.kerkesat.server.logjika;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import fshmn.kerkesat.common.modeli.Roli;
 import fshmn.kerkesat.server.db.Databaza;
 import fshmn.kerkesat.server.db.PerdoruesiDao;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /** Përdoruesit e testimit: 10 studentë, 3 zyrtarë të administratës dhe 2 përgjegjës (emra të trilluar). */
+
+//Klasa TeDhenatDemo shërben për krijimin e përdoruesve demonstrues në databazë, 
+// në mënyrë që gjatë testimit të sistemit të kemi studentë, zyrtarë të administratës dhe përgjegjës.
 public class TeDhenatDemo {
 
     private static final String[] STUDENTET = {

@@ -1,11 +1,5 @@
 package fshmn.kerkesat.server.logjika;
 
-import fshmn.kerkesat.common.modeli.DokumentMePermbajtje;
-import fshmn.kerkesat.common.modeli.FushaFormularit;
-import fshmn.kerkesat.common.protokolli.KodiPergjigjes;
-import fshmn.kerkesat.common.protokolli.Ngarkesat.KerkeseERe;
-import fshmn.kerkesat.common.protokolli.Protokolli;
-
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -13,7 +7,14 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import fshmn.kerkesat.common.modeli.DokumentMePermbajtje;
+import fshmn.kerkesat.common.modeli.FushaFormularit;
+import fshmn.kerkesat.common.protokolli.KodiPergjigjes;
+import fshmn.kerkesat.common.protokolli.Ngarkesat.KerkeseERe;
+import fshmn.kerkesat.common.protokolli.Protokolli;
+
 /** Kontrollon të dhënat që vijnë nga klienti. Serveri nuk i beson klientit as kur GUI-ja i ka kontrolluar. */
+//Kjo klasë është përgjegjëse për kontrollimin dhe validimin e të dhënave që klienti ia dërgon serverit, para se ato të ruhen në databazë.
 public final class Validimi {
 
     private static final int MAX_TEKSTI = 2000;

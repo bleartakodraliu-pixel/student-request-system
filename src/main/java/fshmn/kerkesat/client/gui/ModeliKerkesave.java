@@ -1,15 +1,17 @@
 package fshmn.kerkesat.client.gui;
 
-import fshmn.kerkesat.common.modeli.KerkesaPermbledhje;
-import fshmn.kerkesat.common.modeli.Statusi;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
 
+import fshmn.kerkesat.common.modeli.KerkesaPermbledhje;
+import fshmn.kerkesat.common.modeli.Statusi;
+
 /** Lista e kërkesave në tabelë. Preket vetëm nga Event Dispatch Thread. */
+//ModeliKerkesave është klasa që menaxhon të dhënat që shfaqen në tabelën JTable.
+//  Ajo ruan listën e kërkesave dhe i tregon tabelës se kur janë shtuar, ndryshuar ose zëvendësuar të dhënat.
 class ModeliKerkesave extends AbstractTableModel {
     private static final long serialVersionUID = 1L;
 

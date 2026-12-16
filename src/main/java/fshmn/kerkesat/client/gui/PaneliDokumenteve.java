@@ -1,8 +1,5 @@
 package fshmn.kerkesat.client.gui;
 
-import fshmn.kerkesat.common.modeli.DokumentMePermbajtje;
-import fshmn.kerkesat.common.protokolli.Protokolli;
-
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -24,7 +21,10 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-/** Zgjedhja e dokumenteve që do t'i bashkëngjiten kërkesës. */
+import fshmn.kerkesat.common.modeli.DokumentMePermbajtje;
+import fshmn.kerkesat.common.protokolli.Protokolli;
+
+/** Zgjedhja e dokumenteve që do t'i bashkëngjiten kërkesës . */
 class PaneliDokumenteve extends JPanel {
     private static final long serialVersionUID = 1L;
 

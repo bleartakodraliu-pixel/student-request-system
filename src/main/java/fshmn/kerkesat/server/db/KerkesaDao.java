@@ -1,13 +1,5 @@
 package fshmn.kerkesat.server.db;
 
-import fshmn.kerkesat.common.modeli.DokumentInfo;
-import fshmn.kerkesat.common.modeli.KerkesaPermbledhje;
-import fshmn.kerkesat.common.modeli.LlojiKerkeses;
-import fshmn.kerkesat.common.modeli.Roli;
-import fshmn.kerkesat.common.modeli.Statusi;
-import fshmn.kerkesat.common.modeli.ZeriHistorikut;
-import fshmn.kerkesat.common.protokolli.Ngarkesat.KerkeseERe;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -21,9 +13,20 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
+import fshmn.kerkesat.common.modeli.DokumentInfo;
+import fshmn.kerkesat.common.modeli.KerkesaPermbledhje;
+import fshmn.kerkesat.common.modeli.LlojiKerkeses;
+import fshmn.kerkesat.common.modeli.Roli;
+import fshmn.kerkesat.common.modeli.Statusi;
+import fshmn.kerkesat.common.modeli.ZeriHistorikut;
+import fshmn.kerkesat.common.protokolli.Ngarkesat.KerkeseERe;
+
 /**
  * Pyetjet SQL për kërkesat, fushat, dokumentet, vendimet dhe historikun.
  * Të gjitha metodat e marrin lidhjen si parametër, që disa prej tyre të hyjnë në një transaksion të vetëm.
+ * Kjo klasë është përgjegjëse për komunikimin me databazën në lidhje me kërkesat e studentëve.
+
+Ajo përdor konceptin DAO (Data Access Object), që do të thotë se e ndan logjikën e komunikimit me databazën nga logjika kryesore e aplikacionit.
  */
 public class KerkesaDao {
 
